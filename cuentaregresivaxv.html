@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XV de Sofi - 01-11-25</title>
+    <style>
+        /* Estilos generales y para el fondo */
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Fahkwang', sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* Aquí pones la URL de tu imagen de fondo */
+            background-image: url('https://img.freepik.com/vector-gratis/fondo-escritorio-flores-vector-lindo_53876-136877.jpg?semt=ais_incoming&w=740&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Para que la imagen no se mueva al hacer scroll */
+        }
+        
+        /* Capa para hacer la imagen más oscura y el texto más legible */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Ajusta este valor (0.1 a 0.8) para cambiar la oscuridad */
+        }
+
+        /* Estilos para el contenido principal (título y cuenta regresiva) */
+        .container {
+            position: relative; /* Para que esté por encima de la capa oscura */
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 2.5em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .countdown-item span.number {
+            font-size: 1.5em;
+        }
+
+        .countdown-item span.label {
+            font-size: 0.5em;
+            font-weight: normal;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+
+    <div class="container">
+        <h1>01·11·25 – Sofía XV</h1>
+        <div id="countdown">
+            <div class="countdown-item">
+                <span id="days" class="number"></span>
+                <span class="label">Días</span>
+            </div>
+            <div class="countdown-item">
+                <span id="hours" class="number"></span>
+                <span class="label">Horas</span>
+            </div>
+            <div class="countdown-item">
+                <span id="minutes" class="number"></span>
+                <span class="label">Minutos</span>
+            </div>
+            <div class="countdown-item">
+                <span id="seconds" class="number"></span>
+                <span class="label">Segundos</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configura la fecha de tus 15
+        // Formato: Mes Día, Año Horas:Minutos:Segundos
+        const fifteenDate = new Date("November 01 2025 21:30:00").getTime();
+
+        const updateCountdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = fifteenDate - now;
+
+            // Calcula el tiempo
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Actualiza los elementos en la página
+            document.getElementById("days").innerHTML = days;
+            document.getElementById("hours").innerHTML = hours;
+            document.getElementById("minutes").innerHTML = minutes;
+            document.getElementById("seconds").innerHTML = seconds;
+
+            // Si la cuenta regresiva termina
+            if (distance < 0) {
+                clearInterval(updateCountdown);
+                document.getElementById("countdown").innerHTML = "¡Llegó el gran día!";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
